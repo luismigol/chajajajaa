@@ -1,0 +1,108 @@
+/*-------------------------------------------------
+SCRIPT PARA VALIDACIÓN DE BOOTSTRAP (4-5)
+-------------------------------------------------*/
+
+// Disable form submissions if there are invalid fields
+(function() {
+  'use strict';
+  window.addEventListener('load', function() {
+    // Get the forms we want to add validation styles to
+    var forms = document.getElementsByClassName('needs-validation');
+    // Loop over them and prevent submission
+    var validation = Array.prototype.filter.call(forms, function(form) {
+      form.addEventListener('submit', function(event) {
+        if (form.checkValidity() === false) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    });
+  }, false);
+})();
+
+/*-------------------------------------------------
+validar formularios
+-------------------------------------------------*/
+function validarJs(event, tipoValidacion) {
+  const campo = event.target;
+  const valor = (campo.value || '').trim();
+
+  if (tipoValidacion === "password") {
+    const patron = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+={}[\]|:;"'<>,.?/~`]).{8,}$/;
+
+    if (!patron.test(valor)) {
+      // Busca el contenedor más cercano con .input-group
+      const grupo = $(campo).closest('.input-group');
+      grupo.find('.invalid-feedback')
+        .text("La contraseña debe tener al menos 8 caracteres, incluir una mayúscula, un número y un carácter especial.");
+      $(campo).addClass('is-invalid').removeClass('is-valid');
+      return;
+    } else {
+      const grupo = $(campo).closest('.input-group');
+      grupo.find('.invalid-feedback').text('');
+      $(campo).removeClass('is-invalid').addClass('is-valid');
+    }
+  }
+
+  if (tipoValidacion === "email") {
+    const patronEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!patronEmail.test(valor)) {
+      const grupo = $(campo).closest('.input-group');
+      grupo.find('.invalid-feedback').text("Ingresa un correo válido.");
+      $(campo).addClass('is-invalid').removeClass('is-valid');
+      return;
+    } else {
+      const grupo = $(campo).closest('.input-group');
+      grupo.find('.invalid-feedback').text('');
+      $(campo).removeClass('is-invalid').addClass('is-valid');
+    }
+  }
+}
+
+
+
+
+
+
+function recordarEmail(event){
+
+  const emailInput = document.querySelector('[name=emailAdmin]');
+
+  const rememberCheckbox = event.target;
+
+
+ 
+
+  if(rememberCheckbox.checked){
+
+    //guardamos el email y el estado del chechbox
+
+    localStorage.setItem("emailAdmin", emailInput.value.trim());
+
+    localStorage.setItem("checked", "true");
+
+  }else{
+
+    localStorage.removeItem("emailAdmin");
+
+    localStorage.removeItem("checked");
+
+  }
+
+}
+function getEmail(){
+   const emailStored=localStorage.getItem("emailAdmin");
+    const rememberState=localStorage.getItem("checked");
+    if(emailStored){
+      document.querySelector("[name=emailAdmin").value=emailStored;
+    }
+    if(rememberState){
+      document.querySelector("#remember").checked=true;
+    }
+
+
+}
+getEmail()
+
+ 
